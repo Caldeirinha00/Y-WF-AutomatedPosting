@@ -1,4 +1,4 @@
-# 🎬 Shorts Sandbox — Criador Automático de YouTube Shorts
+# 🎬 Youtube Workflow de Pull e Complilação com Automated Post
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
