@@ -48,7 +48,7 @@ O programa precisa de 2 códigos gratuitos da Google para funcionar:
 1. Entra em: https://console.cloud.google.com/ e faz login.
 2. Em cima, cria um projeto novo (ex.: `Shorts`).
 3. Na barra de pesquisa em cima, escreve **`YouTube Data API v3`**, clica no resultado e carrega no botão azul **Ativar (Enable)**.
-4. No menu esquerdo, vai a **Credenciais (Credentials)** → **+ Criar Credenciais (+ Create Credentials)** → **Chave de API (API key)**.
+4. No menu esquerdo, vai a **Credenciais (Credentials)** → **+ Criar Credenciais (+ Create Credentials)** → **Chave de API (API key)** → **Nenhuma API selecionada para Youtube data API v3** .
 5. Copia esse código (também começa por `AIza...`).
 
 ---
