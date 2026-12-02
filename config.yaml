@@ -1,0 +1,31 @@
+# Configuration for YouTube Shorts Automation Sandbox
+source_channel_url: "https://www.youtube.com/@example_channel"
+background_channel_url: "https://www.youtube.com/@satisfying_videos_channel"
+background_layout: "fullscreen"  # "fullscreen" (só vídeo satisfatório + áudio do canal principal) ou "split" (ecrã dividido)
+
+# Pipeline execution modes
+dry_run: true
+require_approval: true
+
+# Polling and scheduling
+poll_interval_minutes: 30
+daily_upload_limit: 3
+schedule_pacing_hours: 4
+
+# Clip constraints
+clip_min_duration_sec: 20.0
+clip_max_duration_sec: 59.0
+
+# AI Models and Processing
+whisper_model: "small"
+llm_provider: "gemini"
+llm_model: "gemini-2.5-flash"
+
+# Storage paths (within container)
+data_dir: "/data"
+output_dir: "/data/output"
+work_dir: "/data/work"
+backgrounds_dir: "/data/backgrounds"
+db_path: "/data/db/state.db"
+secrets_dir: "/run/secrets"
+models_dir: "/models"

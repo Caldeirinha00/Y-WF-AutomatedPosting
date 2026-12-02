@@ -1,0 +1,80 @@
+name: shorts-sandbox
+
+services:
+  proxy:
+    image: ubuntu/squid:latest
+    restart: unless-stopped
+    volumes:
+      - ./proxy/squid.conf:/etc/squid/squid.conf:ro
+    networks:
+      - internal_net
+      - egress_net
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+
+  worker:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    depends_on:
+      - proxy
+    env_file:
+      - .env
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=2G
+    volumes:
+      - shorts_data:/data:rw
+      - shorts_db:/data/db:rw
+      - shorts_secrets:/run/secrets:ro
+      - shorts_models:/models:rw
+    environment:
+      - HTTP_PROXY=http://proxy:3128
+      - HTTPS_PROXY=http://proxy:3128
+      - http_proxy=http://proxy:3128
+      - https_proxy=http://proxy:3128
+      - HF_HOME=/models
+      - DRY_RUN=${DRY_RUN:-true}
+      - REQUIRE_APPROVAL=${REQUIRE_APPROVAL:-true}
+      - SOURCE_CHANNEL_URL=${SOURCE_CHANNEL_URL:-}
+      - BACKGROUND_CHANNEL_URL=${BACKGROUND_CHANNEL_URL:-}
+      - BACKGROUND_LAYOUT=${BACKGROUND_LAYOUT:-fullscreen}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_API_KEYS=${GEMINI_API_KEYS:-}
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY:-}
+      - YOUTUBE_API_KEYS=${YOUTUBE_API_KEYS:-}
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+          pids: 100
+    networks:
+      - internal_net
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+
+volumes:
+  shorts_data:
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+  shorts_db:
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+  shorts_secrets:
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+  shorts_models:
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: true
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"
+  egress_net:
+    driver: bridge
+    labels:
+      - "com.docker.compose.project=shorts-sandbox"

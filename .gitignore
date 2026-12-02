@@ -1,0 +1,18 @@
+# Segredos e Tokens OAuth
+.env
+client_secrets.json
+token.json
+token_host.json
+
+# Caches e temporários
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+
+# Dados e saídas locais de teste
+*.mp4
+*.wav
+*.ass
+*.jpg
+state.db
