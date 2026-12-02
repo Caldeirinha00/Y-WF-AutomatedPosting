@@ -1,13 +1,22 @@
-# Criador Automático de YouTube Shorts
+# 🎬 Shorts Sandbox — Criador Automático de YouTube Shorts
 
-Este programa transforma vídeos longos do YouTube em **séries de YouTube Shorts** prontas a publicar (**Parte 1**, **Parte 2**, etc.):
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/Panel-FastAPI-009688?logo=fastapi&logoColor=white)
+![Safety](https://img.shields.io/badge/Default-DRY__RUN%3Dtrue-brightgreen)
 
-1. Escuta um **Canal Principal** (de onde tira a voz/áudio e o assunto).
-2. Escolhe os melhores momentos (20 a 59 segundos) e cria legendas automáticas.
-3. Junta essa voz com a imagem de um **Canal de Vídeos Satisfatórios** (à tua escolha).
-4. Mostra-te os vídeos prontos numa página privada no teu computador para **aprovares antes de publicar**.
+Transforma vídeos longos do YouTube em **séries de YouTube Shorts** prontas a publicar (**Parte 1**, **Parte 2**, etc.), com corte inteligente por IA, legendas sincronizadas e aprovação manual via painel web local.
 
-> **Nota de segurança:** Por defeito, o programa vem em **Modo de Teste** (`DRY_RUN=true`). Ele cria os vídeos para tu veres, mas **não publica nada no YouTube** até tu mudares essa opção.
+### ✨ Como funciona
+
+| Etapa | O que faz |
+| :--- | :--- |
+| **1. Deteção** | Monitoriza um **Canal Principal** para detetar novos vídeos. |
+| **2. Planeamento IA** | Escolhe os melhores momentos (20 a 59 s) com **Gemini** e gera legendas com **Whisper**. |
+| **3. Composição 9:16** | Junta o áudio principal com um **Canal de Vídeos Satisfatórios** (`fullscreen` ou `split`). |
+| **4. Revisão Segura** | Lista os Shorts prontos em `http://127.0.0.1:8080` para **aprovares antes de publicar**. |
+
+> **🔒 Nota de segurança:** Por defeito, o programa vem em **Modo de Teste** (`DRY_RUN=true`). Ele cria os vídeos para tu veres, mas **não publica nada no YouTube** até tu mudares essa opção.
 
 ---
 
@@ -47,8 +56,8 @@ O programa precisa de 2 códigos gratuitos da Google para funcionar:
 ## Passo 3: Escolher os Canais e Colar as Chaves
 
 1. Abre a pasta `shorts-sandbox`.
-2. Procura o ficheiro chamado **`.env`** *(se o Windows esconder o nome, é o ficheiro do tipo `ENV` ou sem nome antes do ponto)*.
-3. Clica com o **botão direito** em cima do `.env` → **Abrir com** → **Bloco de Notas**.
+2. Cria o teu ficheiro **`.env`** a partir do modelo `.env.example` (no terminal: `Copy-Item .env.example .env` em PowerShell, ou `cp .env.example .env` em Linux/macOS).
+3. Abre o `.env` no **Bloco de Notas** (ou no teu editor).
 4. Preenche apenas estas 4 linhas (deixa o resto igual) e **guarda (`Ctrl + S`)**:
 
 ```env
@@ -127,7 +136,10 @@ Quando já tiveres testado e gostado dos vídeos gerados:
      docker compose -p shorts-sandbox up -d
      ```
 
-A partir daí, tudo o que aprovares no painel **http://127.0.0.1:8080** vai diretamente para o teu YouTube (máximo de 3 vídeos por dia por defeito, já com título, descrição, `#Shorts`, playlist e comentário a ligar Parte 1 → Parte 2).
+A partir daí, tudo o que aprovares no painel **http://127.0.0.1:8080** vai diretamente para o teu YouTube (máximo de **3 vídeos por dia** por defeito — cada Short completo gasta ~1.750 das 10.000 unidades diárias da Google, pelo que o máximo seguro é 5/dia —, já com título, descrição, `#Shorts`, playlist e comentário a ligar Parte 1 → Parte 2).
+
+> **⚠️ Aviso importante sobre vídeos em "Privado" (App em modo Testing):**
+> Se criares o projeto OAuth na Google Cloud em modo *Testing* (sem passar pela verificação oficial da Google), o YouTube coloca **todos os Shorts enviados pelo programa em Privado** por segurança. Para os tornar públicos podes publicá-los no YouTube Studio ou pedir a verificação da app na Google Cloud Console.
 
 ---
 
@@ -140,7 +152,11 @@ A partir daí, tudo o que aprovares no painel **http://127.0.0.1:8080** vai dire
 
 - **Apagar TUDO do computador com 1 clique** *(remove contentores, base de dados, vídeos temporários e desliga o acesso à tua conta Google)*:
   - **Pelo painel web:** Em **http://127.0.0.1:8080**, vai ao quadrado vermelho em baixo, escreve **`APAGAR`** e clica em **Destruir Ambiente (Nuke)**.
-  - **Ou pelo terminal:** escreve `.\nuke.ps1` e carrega em Enter.
+  - **Ou pelo terminal:**
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File .\nuke.ps1
+    ```
+    *(Este comando funciona mesmo que o Windows tenha a execução de scripts bloqueada por defeito.)*
 
 ---
 
